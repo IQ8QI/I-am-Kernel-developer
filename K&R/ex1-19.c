@@ -1,6 +1,7 @@
 #include <assert.h>
+#include <stddef.h>
 #include <stdio.h>
-#include <string.h>
+#include <stdlib.h>
 
 #define YES 1
 #define NO 0
@@ -9,9 +10,13 @@ char *reverse(char *s);
 
 int main(void)
 {
-	reverse("dupa");
+	char *line = NULL;
+	size_t len = 0;
 
-
+	while (getline(&line, &len, stdin) >= 0) {
+		reverse(line);
+	}
+	free(line);
 	return 0;
 }
 
